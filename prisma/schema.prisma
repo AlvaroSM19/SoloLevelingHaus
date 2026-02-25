@@ -1,0 +1,188 @@
+// Prisma schema for SoloLevelingHaus
+// Shares User/Session/XpEvent/RewardGrant tables with other Haus sites
+// SL-specific tables use @@map to prefix with "sl_"
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ===== SHARED TABLES (same as other Haus sites) =====
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  avatarId  String?
+  role      String   @default("user")
+  xpTotal   Int      @default(0)
+  level     Int      @default(1)
+  lastLevelUpAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions  Session[]
+  // OP tables (DO NOT REMOVE - shared DB)
+  progress  Progress?
+  userCards UserCard[]
+  // SL tables
+  slProgress  SLProgress?
+  slUserCards SLUserCard[]
+  xpEvents  XpEvent[]
+  rewardGrants RewardGrant[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([userId])
+}
+
+model XpEvent {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  kind      String
+  amount    Int
+  meta      Json?
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+  @@index([userId, kind, createdAt])
+}
+
+model RewardGrant {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  rewardType String
+  refId     String?
+  meta      Json?
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+// ===== SOLO LEVELING SPECIFIC TABLES =====
+
+model SLProgress {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @unique
+  data      String   // JSON string of UserProgress
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  @@map("sl_progress")
+}
+
+model SLCard {
+  id          String   @id
+  title       String
+  subtitle    String?
+  description String
+  imageUrl    String
+  rarity      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userCards   SLUserCard[]
+  @@map("sl_card")
+}
+
+model SLUserCard {
+  id         String   @id @default(cuid())
+  userId     String
+  cardId     String
+  awardedAt  DateTime @default(now())
+  source     String
+  meta       Json?
+  user       User     @relation(fields: [userId], references: [id])
+  card       SLCard   @relation(fields: [cardId], references: [id])
+  @@unique([userId, cardId])
+  @@map("sl_user_card")
+}
+
+model SLFeedback {
+  id        String   @id @default(cuid())
+  content   String
+  email     String?
+  username  String?
+  category  String   @default("suggestion")
+  status    String   @default("pending")
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, createdAt])
+  @@map("sl_feedback")
+}
+
+model SLSiteStat {
+  id            String   @id @default("main")
+  visits        Int      @default(0)
+  displayVisits Int      @default(0)
+  updatedAt     DateTime @updatedAt
+  @@map("sl_site_stat")
+}
+
+// ===== ANIMEHAUSV2 (OP) TABLES — DO NOT REMOVE =====
+// These tables belong to the animehausv2 app sharing this database.
+// They MUST stay in this schema so `prisma db push` never drops them.
+
+model Progress {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @unique
+  data      String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+model Card {
+  id          String   @id
+  title       String
+  subtitle    String?
+  description String
+  imageUrl    String
+  rarity      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  userCards   UserCard[]
+}
+
+model UserCard {
+  id         String   @id @default(cuid())
+  userId     String
+  cardId     String
+  awardedAt  DateTime @default(now())
+  source     String
+  meta       Json?
+  user       User     @relation(fields: [userId], references: [id])
+  card       Card     @relation(fields: [cardId], references: [id])
+  @@unique([userId, cardId])
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  content   String
+  email     String?
+  username  String?
+  category  String   @default("suggestion")
+  status    String   @default("pending")
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, createdAt])
+}
+
+model SiteStat {
+  id            String   @id @default("main")
+  visits        Int      @default(0)
+  displayVisits Int      @default(0)
+  updatedAt     DateTime @updatedAt
+}

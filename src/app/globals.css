@@ -1,0 +1,587 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simple CSS variables for SoloLevelingHaus */
+:root {
+  /* Base theme colors - Dark Green / Shadow */
+  --background: 150 30% 4%;       /* Very dark green-black */
+  --foreground: 142 40% 95%;      /* Soft green-white */
+  
+  --card: 150 26% 7%;             /* Dark green for cards */
+  --card-foreground: 142 40% 95%;
+  
+  --primary: 142 71% 35%;         /* Emerald green */
+  --primary-foreground: 142 40% 98%;
+  
+  --secondary: 272 51% 54%;       /* Purple (monarch accent) */
+  --secondary-foreground: 150 26% 5%;
+  
+  --muted: 150 13% 13%;           /* Dark gray-green */
+  --muted-foreground: 142 30% 60%;
+  
+  --accent: 142 71% 45%;          /* Bright green */
+  --accent-foreground: 150 26% 5%;
+  
+  --border: 150 13% 18%;          /* Subtle green borders */
+  --input: 150 13% 18%;           /* Inputs */
+  --ring: 142 71% 35%;            /* Focus ring green */
+  
+  --radius: 0.75rem;              /* Border radius */
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Character card animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shake animation for invalid input */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.character-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Radial gradient utility */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Wallpaper selector styles */
+.wallpaper-body {
+  transition: background-image 0.5s ease-in-out;
+}
+
+.wallpaper-body.has-custom-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Hard-disable any default gradient when custom wallpaper is active */
+body.has-custom-bg,
+html.has-custom-bg {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Overlay para wallpapers personalizados */
+#wallpaper-overlay {
+  backdrop-filter: blur(0.5px);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.55), rgba(0,0,0,0.70));
+}
+
+/* Full-screen background layer for selected wallpaper */
+#wallpaper-bg {
+  z-index: 0;
+}
+
+/* Asegurar que el contenido esté por encima del wallpaper */
+.wallpaper-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Clase especial para dropdown con máximo z-index */
+.dropdown-highest {
+  z-index: 2147483647 !important; /* Máximo z-index posible */
+  position: fixed !important;
+}
+
+.backdrop-highest {
+  z-index: 2147483646 !important;
+  position: fixed !important;
+}
+
+/* When a custom wallpaper is active, reduce header overlays so the background is visible */
+body.has-custom-bg .header-bg-overlay {
+  opacity: 0.7 !important;
+}
+body.has-custom-bg .header-pattern-overlay {
+  opacity: 0.15 !important;
+}
+
+/* Tone down global radial overlays when a custom wallpaper is active */
+body.has-custom-bg .wallpaper-global-overlay {
+  opacity: 0.08 !important;
+}
+
+/* Replace homepage gate background with selected wallpaper */
+body.has-custom-bg .homepage-flag-bg {
+  display: none !important;
+}
+
+/* (removed) op-frame 9-slice styles */
+
+/* --- Solo Leveling Themed Enhancements --- */
+.op-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(5,30,15,0.85) 0%, rgba(8,40,20,0.78) 55%, rgba(34,197,94,0.08) 100%);
+  border: 1px solid rgba(34,197,94,0.25);
+  box-shadow: 0 4px 18px -4px rgba(0,0,0,0.6), 0 0 0 1px rgba(34,197,94,0.05) inset;
+}
+.op-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 20%, rgba(34,197,94,0.28), transparent 60%);
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+.op-card:hover:before { opacity: 0.85; }
+.op-card-disabled { filter: grayscale(12%) brightness(.92); }
+
+/* --- Enhanced Game Tiles (homepage) --- */
+.op-game-tile {
+  --tile-bg: linear-gradient(145deg, rgba(5,30,15,0.88) 0%, rgba(8,40,22,0.82) 55%, rgba(34,197,94,0.10) 100%);
+  background: var(--tile-bg);
+  border: 1.5px solid rgba(34,197,94,0.25);
+  box-shadow:
+    0 2px 6px -2px rgba(0,0,0,0.65),
+    0 0 0 1px rgba(34,197,94,0.05) inset,
+    0 0 0 0 rgba(var(--glow-rgb,34,197,94),0.6),
+    0 0 0 0 rgba(var(--glow-rgb,34,197,94),0.35) inset;
+  transition: box-shadow .5s ease, border-color .5s ease, transform .4s ease;
+  position: relative;
+}
+.op-game-tile:before, .op-game-tile:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.op-game-tile:before { /* subtle shadow & green light */
+  background:
+    radial-gradient(circle at 26% 18%, rgba(34,197,94,0.20), transparent 60%),
+    radial-gradient(circle at 80% 75%, rgba(34,197,94,0.12), transparent 65%);
+  mix-blend-mode: overlay;
+  opacity: .55;
+  transition: opacity .6s ease;
+}
+.op-game-tile:after { /* animated shadow & green frame glow */
+  background:
+    conic-gradient(from 0deg, rgba(34,197,94,0.15), transparent 55%, rgba(34,197,94,0.15)),
+    linear-gradient(140deg, rgba(34,197,94,0.08), transparent 40%, rgba(34,197,94,0.08));
+  mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px; /* frame thickness */
+  opacity: 0;
+  transform: scale(.95);
+  filter: blur(.5px) brightness(1.15);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.op-game-tile:hover {
+  border-color: color-mix(in srgb, var(--glow, #22c55e) 60%, #bbf7d0);
+  box-shadow:
+    0 10px 28px -8px rgba(0,0,0,0.75),
+    0 0 0 1px rgba(34,197,94,0.12) inset,
+    0 0 14px 2px var(--glow, #22c55e),
+    0 0 28px 10px color-mix(in srgb, var(--glow, #22c55e) 35%, transparent),
+    0 0 0 1px var(--glow, #22c55e) inset;
+}
+.op-game-tile:hover:before { opacity: .85; }
+.op-game-tile:hover:after { opacity: .9; transform: scale(1); }
+
+/* Fancy corner ornaments (shadow & glow hints) */
+.op-game-tile .op-corners { pointer-events: none; }
+.op-game-tile .op-corners span { position:absolute; width:18px; height:18px; display:block; }
+.op-game-tile .op-corners span:before {
+  content:""; position:absolute; inset:0; border:2px solid var(--glow, #22c55e); border-radius:4px; opacity:.55; transform:rotate(45deg) scale(.75); box-shadow:0 0 6px -1px var(--glow, #22c55e); transition:all .5s ease;
+}
+.op-game-tile:hover .op-corners span:before { opacity:.95; transform:rotate(45deg) scale(.95); }
+.op-game-tile .op-corners .tl { top:6px; left:6px; }
+.op-game-tile .op-corners .tr { top:6px; right:6px; }
+.op-game-tile .op-corners .bl { bottom:6px; left:6px; }
+.op-game-tile .op-corners .br { bottom:6px; right:6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .op-game-tile, .op-game-tile:after { transition: none; }
+}
+
+.op-badge {
+  position: relative;
+  overflow: hidden;
+}
+.op-badge:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(34,197,94,0.18), rgba(34,197,94,0.05));
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.sl-map-overlay {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(34,197,94,0.04) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(-45deg, rgba(34,197,94,0.03) 0 2px, transparent 2px 12px);
+  background-size: 140px 140px, 160px 160px;
+  animation: opSlowPan 40s linear infinite;
+}
+
+@keyframes opSlowPan {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(-8%, -6%, 0); }
+  100% { transform: translate3d(0,0,0); }
+}
+
+.op-rope-divider {
+  width: 100%;
+  height: 10px;
+  background:
+    repeating-linear-gradient(45deg, #0d5e2e 0 8px, #22c55e 8px 16px);
+  mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  box-shadow: 0 2px 4px -2px rgba(0,0,0,0.7), 0 0 0 1px rgba(34,197,94,0.15) inset;
+}
+
+/* =============================================================
+   Reusable Solo Leveling Shadow / Dark Card Utility
+   Usage: add class "sl-card" to any container. Optional
+   modifiers: sl-card--flat, --hover, --tight, --tone-alt
+   ============================================================= */
+.sl-card {
+  --op-parchment: #0a1f10;
+  --op-parchment-deep: #071a0c;
+  --op-gold: #22c55e;
+  --op-gold-light: #4ade80;
+  --op-burn: #064e3b;
+  --op-ink: #dcfce7;
+  position: relative;
+  background:
+    linear-gradient(130deg, var(--op-parchment) 0%, var(--op-parchment-deep) 70%),
+    repeating-linear-gradient(45deg, rgba(34,197,94,0.03) 0 8px, transparent 8px 16px);
+  border: 2px solid color-mix(in srgb, var(--op-gold) 75%, #052e16);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem 1.3rem;
+  color: var(--op-ink);
+  box-shadow:
+    0 2px 4px -2px rgba(0,0,0,0.55),
+    0 8px 22px -6px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(34,197,94,0.15) inset,
+    0 0 0 2px rgba(34,197,94,0.08) inset;
+  overflow: hidden;
+}
+.sl-card:before, .sl-card:after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+}
+/* Shadow / vignette overlay */
+.sl-card:before {
+  background:
+    radial-gradient(circle at 25% 18%, rgba(34,197,94,0.18), transparent 62%),
+    radial-gradient(circle at 80% 75%, rgba(34,197,94,0.10), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(0,40,20,0.05) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(0,50,25,0.04) 0 3px, transparent 3px 8px);
+  mix-blend-mode: multiply;
+  opacity: .70;
+  transition: opacity .6s ease;
+}
+/* Edge glow + frame */
+.sl-card:after {
+  background:
+    linear-gradient(145deg, rgba(34,197,94,0.22), rgba(34,197,94,0.05) 32%, transparent 60%),
+    radial-gradient(circle at 50% 120%, rgba(34,197,94,0.20), transparent 60%),
+    linear-gradient(var(--op-parchment) 0 0) padding-box,
+    linear-gradient(140deg, var(--op-gold), var(--op-gold-light)) border-box;
+  mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  mask-composite: exclude; -webkit-mask-composite: xor;
+  padding: 2px; /* border thickness for gradient frame */
+  mix-blend-mode: normal;
+  opacity: .85;
+  transition: opacity .5s ease, filter .5s ease;
+  filter: brightness(0.96) contrast(1.02);
+}
+.sl-card:hover:before { opacity: .9; }
+.sl-card:hover:after { filter: brightness(1.05) contrast(1.05); }
+
+/* Hover lift variant */
+.sl-card--hover { transition: transform .5s cubic-bezier(.22,.9,.25,1), box-shadow .5s ease; }
+.sl-card--hover:hover { transform: translateY(-6px) rotateX(2deg); box-shadow: 0 12px 28px -6px rgba(0,0,0,0.55), 0 0 0 1px rgba(34,197,94,0.30) inset; }
+
+/* Tighter padding variant for grid usage */
+.sl-card--tight { padding: .85rem .9rem 1rem; }
+
+/* Alternate tone (slightly darker) */
+.sl-card--tone-alt { --op-parchment: #0d2618; --op-parchment-deep: #091c12; }
+
+/* Heading utility inside wanted posters */
+.sl-heading { font-family: "IM Fell English SC", "Georgia", serif; letter-spacing: .08em; text-transform: uppercase; font-weight: 900; }
+
+/* Burned edge helper class (apply to image wrapper) */
+.sl-burn {
+  position: relative; overflow: hidden; border-radius: 6px; isolation: isolate;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25) inset, 0 0 0 2px rgba(34,197,94,0.20) inset;
+}
+.sl-burn:before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 50% 110%, rgba(0,0,0,0.35), transparent 55%), radial-gradient(circle at 0% 0%, rgba(0,0,0,0.25), transparent 70%); mix-blend-mode: multiply; opacity: .55; }
+.sl-burn:after { content:""; position:absolute; inset:0; background: repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0 4px, rgba(0,0,0,0) 4px 10px); opacity:.35; }
+
+/* Small stamp badge utility */
+.sl-stamp {
+  position: relative; display:inline-flex; align-items:center; gap:.4ch; font-weight:700; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; padding:.4rem .65rem .45rem; border:2px solid var(--op-ink); color:var(--op-ink); background:linear-gradient(160deg,#0d2618,#091c12); border-radius:10px; box-shadow:0 2px 4px -2px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.25) inset;
+}
+.sl-stamp[data-tone="red"] { --op-ink:#ef4444; border-color:#ef4444; color:#ef4444; background:linear-gradient(155deg,#1a0a0a,#2d1010); }
+.sl-stamp[data-tone="gold"] { --op-ink:#22c55e; background:linear-gradient(155deg,#0a1f10,#071a0c); }
+
+/* Icon token (replaces plain gradient square) */
+.op-icon-token { position:relative; display:flex; align-items:center; justify-content:center; width:3.25rem; height:3.25rem; border-radius:1rem; background:linear-gradient(145deg, color-mix(in srgb,var(--token-color,#8b5cf6) 82%, #ffffff) 0%, var(--token-color,#8b5cf6) 70%); box-shadow:0 2px 6px -2px rgba(0,0,0,.5),0 4px 14px -4px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 2px rgba(0,0,0,.35) inset; overflow:hidden; isolation:isolate; }
+.op-icon-token:before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),transparent 60%),radial-gradient(circle at 75% 70%,rgba(255,255,255,.18),transparent 65%); mix-blend-mode:overlay; opacity:.55; }
+.op-icon-token:after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 4px, transparent 4px 10px); mix-blend-mode:overlay; opacity:.25; }
+.op-icon-token .icon-fg { color:#fff; filter:drop-shadow(0 0 4px rgba(255,255,255,0.45)) drop-shadow(0 0 8px rgba(255,255,255,0.25)); }
+.group:hover .op-icon-token { transform:translateY(-2px) rotateX(8deg); transition:transform .6s cubic-bezier(.22,.9,.25,1); }
+@media (prefers-reduced-motion: reduce) { .group:hover .op-icon-token { transform:none; transition:none; } }
+
+/* Utility for parchment section backgrounds */
+.sl-parchment-section {
+  background:
+    linear-gradient(#0a1f10,#091c12 65%,#071a0c),
+    repeating-linear-gradient(90deg, rgba(34,197,94,0.04) 0 2px, transparent 2px 6px);
+  position:relative;
+}
+.sl-parchment-section:before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 18% 12%, rgba(34,197,94,0.15), transparent 65%), radial-gradient(circle at 82% 85%, rgba(34,197,94,0.10), transparent 60%); mix-blend-mode:screen; opacity:.55; pointer-events:none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-card--hover { transition: none; }
+  .sl-card--hover:hover { transform: none; }
+}
+
+/* =============================================================
+   Mobile Improvements
+   ============================================================= */
+
+/* Disable hover effects on touch devices */
+@media (hover: none) {
+  .sl-card--hover:hover {
+    transform: none;
+  }
+}
+
+/* Small screen adjustments */
+@media (max-width: 640px) {
+  .sl-card {
+    padding: 0.75rem;
+    border-radius: 12px;
+  }
+  
+  .sl-card--hover:hover {
+    transform: none;
+  }
+}
+
+/* =============================================================
+   Mobile-First Game UI Optimizations (max-width: 768px)
+   ============================================================= */
+@media (max-width: 768px) {
+  /* Higher or Lower - Full height centered layout */
+  .hl-mobile-layout {
+    min-height: calc(100vh - 60px);
+    min-height: calc(100dvh - 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0.75rem 0.5rem;
+    gap: 0;
+  }
+  
+  .hl-mobile-card {
+    width: 48% !important;
+    max-width: 180px !important;
+    margin: 0;
+    padding: 0.375rem !important;
+  }
+  
+  .hl-mobile-card .aspect-\[3\/4\] {
+    aspect-ratio: 3/4 !important;
+  }
+  
+  .hl-mobile-buttons {
+    display: none !important;
+  }
+  
+  /* Connections - 2 column grid on mobile */
+  .conn-mobile-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  
+  .conn-mobile-tile {
+    height: clamp(120px, 18vw + 80px, 160px) !important;
+  }
+  
+  .conn-mobile-tile img {
+    object-fit: cover !important;
+  }
+  
+  .conn-mobile-name {
+    font-size: 0.65rem !important;
+    line-height: 1.2 !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+  }
+  
+  .conn-mobile-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 0.75rem 0.5rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8));
+    backdrop-filter: blur(8px);
+    margin: 0 -0.5rem;
+    z-index: 30;
+  }
+  
+  .conn-mobile-actions button {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* Tap One - Fix z-index and layout */
+  .tapone-mobile-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  
+  .tapone-mobile-card {
+    height: 160px !important;
+  }
+  
+  .tapone-mobile-card img {
+    max-height: 90px !important;
+  }
+  
+  .tapone-mobile-label {
+    font-size: 0.625rem !important;
+    padding: 0.375rem !important;
+  }
+  
+  /* Fix z-index hierarchy for Tap One */
+  .tapone-header {
+    z-index: 40 !important;
+    position: sticky !important;
+  }
+  
+  .tapone-card-container {
+    position: relative;
+    z-index: 20;
+  }
+  
+  .tapone-card-active {
+    z-index: 25 !important;
+  }
+  
+  .tapone-status {
+    z-index: 30 !important;
+    position: relative;
+  }
+}
+
+/* =============================================================
+   Homepage Mobile Optimizations (6.3" screens ~ 390-430px)
+   ============================================================= */
+@media (max-width: 480px) {
+  /* Game cards grid - 2 columns on mobile */
+  .home-games-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.625rem !important;
+    padding: 0 0.5rem !important;
+  }
+  
+  /* Game card image aspect ratio adjustment */
+  .home-game-card {
+    border-radius: 0.625rem !important;
+  }
+  
+  .home-game-card .aspect-\[4\/3\] {
+    aspect-ratio: 1 / 1 !important;
+  }
+  
+  /* Title bar smaller on mobile */
+  .home-game-card .game-title-bar {
+    padding: 0.375rem 0.5rem !important;
+  }
+  
+  .home-game-card .game-title-bar h3 {
+    font-size: 0.625rem !important;
+    letter-spacing: 0.03em !important;
+  }
+  
+  /* Section padding adjustments */
+  section.py-16 {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  
+  /* Container padding */
+  .container {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  
+  /* Wiki section mobile */
+  section.py-20 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+  
+  .wiki-preview-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  
+  .wiki-preview-grid > div {
+    height: 4rem !important;
+    font-size: 0.625rem !important;
+  }
+}
+
+/* Slightly larger phones (430-640px) */
+@media (min-width: 481px) and (max-width: 640px) {
+  .home-games-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+  
+  .home-game-card .game-title-bar h3 {
+    font-size: 0.75rem !important;
+  }
+}

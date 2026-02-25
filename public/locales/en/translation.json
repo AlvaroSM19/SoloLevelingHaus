@@ -1,0 +1,663 @@
+{
+  "common": {
+    "play": "PLAY",
+    "playAgain": "Play Again",
+    "newGame": "New Game",
+    "retry": "Retry",
+    "goHome": "Go Home",
+    "goToMenu": "Go to Menu",
+    "menu": "Menu",
+    "back": "Back",
+    "home": "Home",
+    "loading": "Loading...",
+    "loadingGame": "Loading game...",
+    "score": "Score",
+    "games": "Games",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "close": "Close",
+    "search": "Search",
+    "save": "Save",
+    "saving": "Saving...",
+    "error": "Error",
+    "soon": "SOON",
+    "endlessFun": "Endless Fun",
+    "level": "LEVEL",
+    "notSet": "Not set",
+    "noPlayersYet": "No players yet.",
+    "noEntriesYet": "No entries yet. Be the first!",
+    "days": "days",
+    "chars": "chars"
+  },
+
+  "navbar": {
+    "brand": "SOLOLEVELINGHAUS",
+    "games": "GAMES",
+    "wiki": "WIKI",
+    "logbook": "LOGBOOK",
+    "leaderboard": "LEADERBOARD",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+
+  "hausBar": {
+    "onepiecehaus": "SOLOLEVELINGHAUS",
+    "royalehaus": "ROYALEHAUS",
+    "jjkhaus": "JJKHAUS"
+  },
+
+  "footer": {
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "disclaimer": "This is a fan-made project and is not endorsed by Solo Leveling, D&C Media, A-1 Pictures, or Chugong. All trademarks and copyrights belong to their respective owners."
+  },
+
+  "mobileMenu": {
+    "brand": "SOLOLEVELINGHAUS",
+    "closeMenu": "Close menu",
+    "games": "Games",
+    "characters": "Characters",
+    "logbook": "Logbook",
+    "feedback": "Feedback",
+    "leaderboard": "Leaderboard",
+    "highScores": "High Scores",
+    "copyright": "© {{year}} SoloLevelingHaus"
+  },
+
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "confirmLogout": "Confirm?",
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "createFreeAccount": "Create Free Account",
+    "signingIn": "Signing in...",
+    "creatingAccount": "Creating account...",
+    "welcomeBack": "Welcome Back!",
+    "joinOnePieceHaus": "Join SoloLevelingHaus",
+    "signInDescription": "Sign in to continue your journey and track your progress across all games.",
+    "registerDescription": "Create a free account to save your progress, compete on leaderboards, and unlock achievements.",
+    "emailOrUsername": "Email or Username",
+    "emailOrUsernamePlaceholder": "Enter your email or username",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "emailAddress": "Email Address",
+    "emailPlaceholder": "your@email.com",
+    "username": "Username",
+    "usernamePlaceholder": "Choose a unique username",
+    "usernameHint": "This will be your public display name",
+    "createPassword": "Create a secure password",
+    "passwordHint": "Minimum 6 characters",
+    "welcomeRedirecting": "Welcome back! Redirecting...",
+    "competeOnLeaderboards": "Compete on Leaderboards",
+    "competeDescription": "Climb the rankings and show off your skills",
+    "earnXpLevelUp": "Earn XP & Level Up",
+    "earnXpDescription": "Unlock rewards as you progress through levels",
+    "hausUniverseAccount": "Haus Universe Account",
+    "hausUniverseDescription": "One account for RoyaleHaus, SoloLevelingHaus & more",
+    "secureEncrypted": "Secure & Encrypted",
+    "encrypted": "Encrypted",
+    "termsNotice": "By continuing, you agree to our",
+    "and": "and",
+    "neverShareInfo": "We never share your personal information.",
+    "dataProtected": "Your data is protected with industry-standard encryption",
+    "errors": {
+      "INVALID_CREDENTIALS": "Invalid email/username or password",
+      "EMAIL_EXISTS": "This email is already registered",
+      "USERNAME_EXISTS": "This username is already taken",
+      "USERNAME_TOO_SHORT": "Username must be at least 3 characters",
+      "USERNAME_INVALID_CHARS": "Username can only contain letters, numbers, hyphens and underscores",
+      "PASSWORD_TOO_SHORT": "Password must be at least 6 characters",
+      "INVALID_EMAIL": "Please enter a valid email address",
+      "RATE_LIMIT": "Too many attempts. Please wait a moment."
+    }
+  },
+
+  "home": {
+    "srTitle": "Solo Leveling Mini Games",
+    "wikiTitle": "Solo Leveling Wiki",
+    "wikiDescription": "Browse a curated, consistent database of characters: guilds, updated power ratings, classes, ability types and origins. Built for clarity and speed.",
+    "wikiFeature1": "Combined filters across guild, abilities, class and power.",
+    "wikiFeature2": "Instant search, clean layouts and mobile-first navigation.",
+    "wikiFeature3": "Data aligned with the games to practice and improve.",
+    "enterWiki": "Enter Wiki",
+    "wikiChipCrews": "GUILDS",
+    "wikiChipHaki": "ABILITIES",
+    "wikiChipFruits": "CLASSES",
+    "wikiChipOrigin": "ORIGIN",
+    "wikiChipBounties": "POWER RATINGS",
+    "wikiChipAttributes": "ATTRIBUTES",
+    "wikiPreviewText": "Every character card integrates with the game modes, so practice here translates into better scores.",
+    "wikiSearchChip": "Search",
+    "wikiCrewsChip": "Guilds",
+    "wikiBountiesChip": "Power Ratings",
+    "gameCards": {
+      "tapone": {
+        "title": "TAP ONE",
+        "description": "Timing & reflex: tap exactly when your category glows to build an endless streak."
+      },
+      "higherLower": {
+        "title": "HIGHER OR LOWER",
+        "description": "Is the next power rating higher or lower? Build a fearless hunter streak."
+      },
+      "crewQuiz": {
+        "title": "GUILD QUIZ",
+        "description": "Type every guild or origin member before the timer sinks your run (+/- time bonuses)."
+      },
+      "connections": {
+        "title": "CONNECTIONS",
+        "description": "Spot 4 hidden groups of 4 characters linked by theme, origin or shared traits."
+      },
+      "memoryCards": {
+        "title": "MEMORY CARDS",
+        "description": "Flip & memorize: find every matching pair (guild, origin, ability set or same character)."
+      },
+      "ticTacToe": {
+        "title": "SOLO LEVELING TIC TAC TOE",
+        "titleShort": "TIC TAC TOE",
+        "description": "Cross constraints (ORIGIN, GUILD, ABILITIES, CLASS, POWER) and validate every tile."
+      },
+      "wordle": {
+        "title": "ANIME WORDLE",
+        "description": "Guess the character in 6 tries: hints show attribute matches or mismatches."
+      },
+      "sololevelingdle": {
+        "title": "SOLOLEVELINGDLE",
+        "description": "Deduce the target using guild, origin, class, ability type & power feedback in few attempts."
+      },
+      "impostor": {
+        "title": "IMPOSTOR",
+        "description": "Identify the odd character out – the one that breaks the hidden theme."
+      },
+      "emojiRiddle": {
+        "title": "EMOJI RIDDLE",
+        "description": "Decode which Solo Leveling character the emojis represent. Each wrong guess reveals another clue."
+      },
+      "pixelRoyale": {
+        "title": "PIXEL HUNTER",
+        "description": "Guess the pixelated Solo Leveling character as the image progressively reveals itself."
+      }
+    }
+  },
+
+  "gameOver": {
+    "title": "GAME OVER",
+    "finalScore": "Final Score:",
+    "bestStreak": "Best Streak:",
+    "playAgain": "Play Again",
+    "goHome": "Go Home"
+  },
+
+  "feedback": {
+    "sendFeedback": "Send Feedback",
+    "buttonLabel": "SEND FEEDBACK",
+    "category": "Category",
+    "categories": {
+      "suggestion": "Suggestion",
+      "bug": "Bug",
+      "complaint": "Complaint",
+      "other": "Other"
+    },
+    "yourMessage": "Your Message",
+    "messagePlaceholder": "Tell us what you think, report a bug, or suggest a feature...",
+    "minCharacters": "Min 10 characters",
+    "minCharactersError": "Please write at least 10 characters",
+    "sending": "Sending...",
+    "submitButton": "Send Feedback",
+    "thankYou": "Thank You!",
+    "successMessage": "Your feedback has been submitted successfully.",
+    "somethingWentWrong": "Something went wrong"
+  },
+
+  "cookie": {
+    "message": "We use an essential session cookie to keep your account active. We don't use tracking or analytics cookies. By continuing to browse, you accept the use of this strictly necessary cookie. See",
+    "privacy": "Privacy",
+    "forMoreInfo": "for more info.",
+    "gotIt": "Got it"
+  },
+
+  "wallpaper": {
+    "label": "Wallpaper"
+  },
+
+  "games": {
+    "wordle": {
+      "title": "ANIME WORDLE",
+      "hints": "Hints",
+      "hintHaki": "Abilities",
+      "hintOrigin": "Origin",
+      "hintFruit": "Class",
+      "hintUnlocksAt": "Attempt {{number}}",
+      "noFruit": "No Class",
+      "unknown": "Unknown",
+      "gameOver": "Game Over",
+      "congratulations": "Congratulations",
+      "fruitTypes": {
+        "mythicalZoan": "Monarch",
+        "logia": "Ruler",
+        "zoan": "Shadow",
+        "paramecia": "Hunter"
+      }
+    },
+
+    "higherLower": {
+      "title": "HIGHER OR LOWER",
+      "streak": "Streak",
+      "best": "Best",
+      "higher": "Higher",
+      "lower": "Lower",
+      "currentBounty": "Current Power",
+      "nextBounty": "Next Power",
+      "hiddenBounty": "???",
+      "questionPrompt": "Is the next hunter's power rating HIGHER or LOWER?",
+      "finalRank": "FINAL RANK",
+      "ranks": {
+        "marineRecruit": "E-Rank Porter",
+        "bottomBarrelPirate": "D-Rank Hunter",
+        "rookieBountyHunter": "C-Rank Hunter",
+        "regularCrewman": "B-Rank Hunter",
+        "marineOfficer": "A-Rank Hunter",
+        "fiftyMillionPirate": "Guild Member",
+        "minorCrewCaptain": "Guild Master",
+        "divisionCommander": "S-Rank Hunter",
+        "supernova": "National Level Hunter",
+        "revolutionaryArmyOfficer": "Ruler Vessel",
+        "shichibukai": "Shadow Commander",
+        "viceAdmiral": "Monarch General",
+        "emperorCommander": "Monarch",
+        "admiral": "Ruler of Light",
+        "yonko": "Shadow Monarch"
+      },
+      "rankDescriptions": {
+        "marineRecruit": "First step into the hunter world",
+        "bottomBarrelPirate": "A rookie with potential",
+        "rookieBountyHunter": "Clearing low-rank gates",
+        "regularCrewman": "Trusted guild member",
+        "marineOfficer": "Authority in the field",
+        "fiftyMillionPirate": "First major achievement",
+        "minorCrewCaptain": "Leading your own guild",
+        "divisionCommander": "Recognized combat power",
+        "supernova": "National level threat",
+        "revolutionaryArmyOfficer": "Vessel of the Rulers",
+        "shichibukai": "Commander of shadows",
+        "viceAdmiral": "General among Monarchs",
+        "emperorCommander": "True Monarch awakened",
+        "admiral": "Ruler of the light",
+        "yonko": "Supreme Shadow Monarch"
+      }
+    },
+
+    "connections": {
+      "title": "CONNECTIONS",
+      "instruction": "Find the 4 groups of 4 characters that share a hidden category.",
+      "lives": "Lives",
+      "hints": "Hints",
+      "solved": "Solved",
+      "confirm": "Confirm",
+      "hint": "Hint",
+      "shuffle": "Shuffle",
+      "clear": "Clear",
+      "hiddenCategory": "Hidden category",
+      "incorrectGroup": "Incorrect group",
+      "errorGenerating": "Error generating puzzle",
+      "errorRegenerating": "Error regenerating puzzle",
+      "game": "Game",
+      "sameCrew": "Same guild: {{crew}}",
+      "sameOrigin": "Same origin: {{origin}}",
+      "hakiUsers": "{{type}} Ability users",
+      "fruitUsers": "{{type}} users",
+      "bountyGte": "Power ≥ {{value}}",
+      "bountyLt": "Power < {{value}}"
+    },
+
+    "tapone": {
+      "title": "TAP ONE",
+      "selectCategory": "Select one category ({{current}}/{{total}}) to lock.",
+      "gameCompleted": "Game completed — {{total}}/{{total}} categories selected.",
+      "spinning": "Spinning...",
+      "spinningCards": "Spinning cards... reveal incoming!",
+      "selectCategoryPrompt": "Select a category ({{current}}/{{total}})",
+      "bestRank": "Best Rank",
+      "playToSetRank": "Play to set your first rank!",
+      "topRanksPreview": "Top ranks preview",
+      "wanted": "WANTED",
+      "deadOrAlive": "ARISE",
+      "bounty": "POWER",
+      "berries": "RATING",
+      "categories": {
+        "strength": "Strength",
+        "haki": "Abilities",
+        "race": "Race",
+        "sensei": "Mentor",
+        "logia": "Monarch",
+        "paramecia": "Hunter",
+        "zoan": "Shadow",
+        "mythicalZoan": "Ruler",
+        "ship": "Gate",
+        "creature": "Dungeon Boss"
+      },
+      "ranks": {
+        "1": "#1 SHADOW MONARCH",
+        "2": "#2 RULER OF LIGHT",
+        "3": "#3 MONARCH",
+        "4": "#4 NATIONAL LEVEL",
+        "5": "#5 S-RANK HUNTER",
+        "6": "#6 GUILD MASTER",
+        "7": "#7 A-RANK HUNTER",
+        "8": "#8 SHADOW MARSHAL",
+        "9": "#9 B-RANK HUNTER",
+        "10": "#10 SHADOW KNIGHT",
+        "11": "#11 C-RANK HUNTER",
+        "12": "#12 D-RANK HUNTER",
+        "13": "#13 E-RANK HUNTER",
+        "14": "#14 GUILD MEMBER",
+        "15": "#15 PORTER",
+        "16": "#16 TRAINEE",
+        "17": "#17 CIVILIAN",
+        "18": "#18 BYSTANDER",
+        "19": "#19 OBSERVER",
+        "20": "#20 NEWCOMER"
+      }
+    },
+
+    "crewQuiz": {
+      "title": "GUILD QUIZ",
+      "typeMembers": "Type guild members...",
+      "timeLeft": "Time Left",
+      "membersFound": "Members Found",
+      "bonus": "Bonus",
+      "penalty": "Penalty",
+      "perfect": "PERFECT!",
+      "completed100": "100% Completed!",
+      "membersOf": "Members of {{name}}",
+      "charactersFrom": "Characters from {{name}}",
+      "yonko": "The Monarchs",
+      "marineAdmirals": "National Level Hunters",
+      "supernovas": "Shadow Army Elite",
+      "progress": "Progress",
+      "typeCharacter": "Type a c...",
+      "submit": "Submit",
+      "giveUp": "Give Up",
+      "yourAnswers": "Your answers:",
+      "penaltyTime": "(-3s)",
+      "timesUp": "Time's up!",
+      "youFound": "You found {{found}} of {{total}} answers",
+      "correctAnswers": "Correct answers:",
+      "playAgain": "Play again",
+      "timerOn": "ON",
+      "timerOff": "OFF",
+      "categoryLabels": {
+        "crew": "Guild",
+        "origin": "Origin",
+        "special": "Special"
+      }
+    },
+
+    "memoryCards": {
+      "title": "MEMORY CARDS",
+      "moves": "Moves",
+      "pairs": "Pairs",
+      "time": "Time",
+      "best": "Best",
+      "score": "Score",
+      "matchFound": "Match Found!",
+      "memorize": "Memorize! {{time}}s",
+      "congratulations": "Congratulations! 🎉",
+      "timeMovesScore": "Time {{time}} · Moves {{moves}} · Score {{score}}",
+      "onePiece": "SOLO LEVELING",
+      "connectionHaki": "{{types}} Abilities",
+      "connectionFrom": "From {{origin}}",
+      "connectionSameCharacter": "Same Character",
+      "connectionDefault": "Connection"
+    },
+
+    "ticTacToe": {
+      "title": "TIC TAC TOE",
+      "fullTitle": "SOLO LEVELING TIC TAC TOE",
+      "yourTurn": "Your Turn",
+      "selectCharacter": "Select a character that matches both constraints",
+      "solo": "Solo",
+      "classic": "Classic",
+      "fillAllCells": "Fill all 9 cells matching row & column.",
+      "versus": "Versus",
+      "timerOptional": "Timer Optional",
+      "firstValidWins": "First valid 3-in-a-row wins.",
+      "turn": "Turn {{player}}:",
+      "timerOn": "ON",
+      "timerOff": "OFF",
+      "reset": "Reset",
+      "draw": "🤝 DRAW",
+      "playerWins": "🎉 PLAYER {{player}} WINS!",
+      "drawMessage": "Both hunters showed great knowledge.",
+      "winMessage": "Excellent Solo Leveling knowledge!",
+      "search": "Search...",
+      "typeAtLeast2": "Type at least 2 letters.",
+      "noResults": "No results",
+      "validCharacters": "Valid characters available:",
+      "timeLeft": "Time left:",
+      "conditionLabels": {
+        "crew": "Guild:",
+        "origin": "Origin:",
+        "haki": "Abilities:",
+        "fruit": "Class:",
+        "bounty": "Power:",
+        "noFruit": "No Class"
+      },
+      "conditionDescriptions": {
+        "membersOf": "Members of {{name}}",
+        "bornIn": "Born in {{name}}",
+        "hasHaki": "Has {{type}} Abilities",
+        "fruitType": "{{type}} type Class",
+        "bountyRange": "Power {{range}}",
+        "hakiUser": "Ability User",
+        "fruitUser": "Class User",
+        "noDevilFruit": "No Class"
+      }
+    },
+
+    "SoloLevelingdle": {
+      "title": "SOLOLEVELINGDLE",
+      "guessPrompt": "Guess the character...",
+      "attempts": "Attempts",
+      "helpText": "Guess the target character. Attempts are unlimited. Green = attribute matches, Red = no match. For Power, the number shows the guessed character's power and the arrow shows if the target is higher (green ↑), lower (red ↓) or equal (✓). Correct character wins instantly.",
+      "youWin": "You Win!",
+      "match": "Match",
+      "partial": "Partial",
+      "noMatch": "No Match",
+      "originHint": "Origin:",
+      "firstLetter": "First letter:",
+      "revealOrigin": "Reveal Origin",
+      "revealPhoto": "Reveal Photo",
+      "revealInitial": "Reveal Initial",
+      "showHintOrigin": "Show hint: Origin",
+      "showHintPhoto": "Show hint: Photo",
+      "showHintInitial": "Show hint: Initial",
+      "unlocksAt": "Unlocks at {{count}} attempts",
+      "attemptsToUnlock": "{{count}} attempt(s) to unlock",
+      "available": "Available",
+      "typeAtLeast2": "Type at least 2 letters...",
+      "enter": "ENTER",
+      "congratulations": "🎉 Congratulations! 🎉",
+      "youFoundTheCharacter": "YOU FOUND THE CHARACTER",
+      "attemptsUsed": "Attempts Used",
+      "noFruit": "No Class",
+      "attributeLabels": {
+        "crew": "Guild",
+        "origin": "Origin",
+        "haki": "Abilities",
+        "devilFruit": "Class",
+        "bounty": "Power"
+      },
+      "fruitTypes": {
+        "mythicalZoan": "Monarch",
+        "logia": "Ruler",
+        "zoan": "Shadow",
+        "paramecia": "Hunter"
+      },
+      "dailyMode": "Daily",
+      "practiceMode": "Practice",
+      "dailyChallenge": "Daily Challenge",
+      "completed": "Completed!",
+      "dailyCompletedMessage": "You have already completed today's challenge. Come back tomorrow for a new character!"
+    },
+
+    "impostor": {
+      "title": "IMPOSTOR",
+      "findOddOne": "Find the odd one out!",
+      "round": "Round",
+      "score": "Score",
+      "streak": "Streak",
+      "time": "Time",
+      "timerOn": "ON",
+      "timerOff": "OFF",
+      "findImpostorAmong": "Find the impostor",
+      "correct": "Correct! ✓",
+      "plusPoints": "+{{points}} points",
+      "wrong": "Wrong! ✗",
+      "finalResult": "FINAL RESULT",
+      "categories": {
+        "highBounty": "High Power Characters (1B+)",
+        "hakiUsers": "Ability Users",
+        "devilFruitUsers": "Shadow Army Members",
+        "strawHatPirates": "Ahjin Guild Members",
+        "marineOfficers": "Korean Hunters Association",
+        "eastBlueNatives": "South Korean Hunters",
+        "grandLineNatives": "International Hunters",
+        "conquerorsHaki": "Ruler's Authority Users"
+      }
+    }
+  },
+
+  "leaderboard": {
+    "title": "Leaderboard",
+    "description": "Top players ranked by XP, high scores, and streaks.",
+    "filters": {
+      "xpLevel": "XP Level",
+      "dayStreak": "Day Streak",
+      "tapone": "TAP ONE",
+      "connections": "Connections",
+      "tictactoe": "TicTacToe",
+      "impostor": "Impostor",
+      "higherLower": "Higher/Lower",
+      "crewQuiz": "Guild Quiz",
+      "wordle": "Wordle",
+      "SoloLevelingdle": "SoloLevelingdle",
+      "memoryGrid": "Memory Grid"
+    },
+    "tableHeaders": {
+      "rank": "Rank",
+      "player": "Player",
+      "total": "Total",
+      "level": "Level",
+      "xpTotal": "XP Total",
+      "score": "Score",
+      "bestTime": "Best Time",
+      "bestStreak": "Best Streak",
+      "bestScore": "Best Score",
+      "bestAttempts": "Best Attempts",
+      "bestRank": "Best Rank",
+      "bounty": "Power",
+      "completed": "Completed",
+      "moves": "Moves",
+      "dayStreak": "Day Streak"
+    },
+    "loadingLeaderboard": "Loading leaderboard…",
+    "syncNote": "Counts reflect synced sessions. Updates when page loads."
+  },
+
+  "leaderboards": {
+    "title": "High Score Leaderboards",
+    "description": "See who holds the top records across every mini-game.",
+    "tabs": {
+      "streak": "STREAK",
+      "connections": "CONNECTIONS",
+      "tictactoe": "TIC TAC TOE",
+      "impostor": "IMPOSTOR",
+      "crewQuiz": "GUILD QUIZ",
+      "memoryGrid": "MEMORY GRID",
+      "wordle": "WORDLE",
+      "SoloLevelingdle": "SOLOLEVELINGDLE",
+      "tapone": "TAP ONE"
+    },
+    "loading": "Loading…",
+    "noEntries": "No entries.",
+    "rank": "Rank",
+    "player": "Player",
+    "dayStreak": "Streak",
+    "bestTime": "Best Time (s)",
+    "bestStreak": "Best Streak",
+    "bestScore": "Best Score",
+    "back": "⬅ Back"
+  },
+
+  "logbook": {
+    "dailyStreak": "Daily Streak",
+    "tapOneBestRank": "Tap One (Best Rank)",
+    "higherLowerBestStreak": "Higher Lower (Best Streak)",
+    "connectionsBestTime": "Connections (Best Time)",
+    "ticTacToeBestTime": "Tic Tac Toe (Best Time)",
+    "impostorBestStreak": "Impostor (Best Streak)",
+    "gamesOverview": "GAMES OVERVIEW",
+    "total9Games": "TOTAL (9 GAMES)",
+    "sumOfAllGames": "Sum of all games played",
+    "gamesPlayed": "Games Played",
+    "dailySailingChart": "Daily Hunting Chart",
+    "lastXDays": "Last {{days}} days. Green = at least one game played.",
+    "cardCollection": "Card Collection",
+    "designVariants": "Design Variants (Preview)",
+    "unlockedCards": "Unlocked Cards",
+    "lockedCards": "Locked Cards",
+    "noCards": "No cards yet.",
+    "edit": "EDIT",
+    "selectAvatar": "Select Avatar",
+    "searchCharacter": "Search character...",
+    "showingCharacters": "Showing {{count}} characters.",
+    "awarded": "Awarded:",
+    "publicLogbook": "Public logbook • view only",
+    "backToLeaderboard": "⟵ Back to Leaderboard",
+    "backToGames": "⚔ Back to Games",
+    "localModeWarning": "You are in local mode. Sign in to save your progress across devices.",
+    "gameLabels": {
+      "tapone": "Tap One",
+      "higherlower": "Higher Lower",
+      "connections": "Connections",
+      "tictactoe": "Tic Tac Toe",
+      "impostor": "Impostor",
+      "crewquiz": "Guild Quiz",
+      "grid": "Memory Grid",
+      "SoloLevelingdle": "SoloLevelingdle",
+      "wordle": "Wordle"
+    }
+  },
+
+  "wiki": {
+    "searchLabel": "Search",
+    "searchPlaceholder": "Character name...",
+    "filtersButton": "Filters",
+    "sortLabel": "Sort",
+    "sortOptions": {
+      "nameAZ": "Name A-Z",
+      "bountyHighToLow": "Power (High to Low)",
+      "crew": "Guild"
+    },
+    "flashcards": "Flashcards",
+    "countLabel": "Count",
+    "filterCrew": "Guild",
+    "filterOrigin": "Origin",
+    "allCrews": "All Guilds",
+    "allOrigins": "All Origins",
+    "loadMore": "Load more ({{remaining}} left)",
+    "noHuntersFound": "No hunters found",
+    "noHuntersDescription": "Try adjusting your search or filter criteria",
+    "noBounty": "No rating",
+    "devilFruit": "Class",
+    "crew": "Guild",
+    "origin": "Origin"
+  },
+
+  "levelBadge": {
+    "level": "LEVEL"
+  }
+}
